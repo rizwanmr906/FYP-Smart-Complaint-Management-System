@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Complaint System</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font setup if needed, using system sans by default */
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-slate-900 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="{{ url_for('home') }}" class="flex-shrink-0 flex items-center">
+                        <span class="font-bold text-xl tracking-tight">Smart Complaint Management System</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="{{ url_for('home') }}" class="hover:text-blue-400 transition px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                    <a href="{{ url_for('complaint') }}" class="hover:text-blue-400 transition px-3 py-2 rounded-md text-sm font-medium">File Complaint</a>
+                    <a href="{{ url_for('dashboard') }}" class="hover:text-blue-400 transition px-3 py-2 rounded-md text-sm font-medium">Dashboard</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    {% if current_user.is_authenticated %}
+                        <span class="text-sm">Hello, {{ current_user.username }}</span>
+                        <a href="{{ url_for('logout') }}" class="hover:text-blue-400 transition px-3 py-2 rounded-md text-sm font-medium">Logout</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="hover:text-blue-400 transition px-3 py-2 rounded-md text-sm font-medium">Login</a>
+                        <a href="{{ url_for('register') }}" class="hover:text-blue-400 transition px-3 py-2 rounded-md text-sm font-medium">Register</a>
+                    {% endif %}
+                </div>
+                <!-- Mobile menu button placeholder -->
+                <div class="flex items-center md:hidden">
+                    <button class="text-gray-300 hover:text-white focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Block -->
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p>&copy; 2026 Smart Complaint Management System. Powered by Muhammad Rizwan.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
